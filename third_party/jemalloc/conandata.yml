@@ -1,0 +1,10 @@
+default_version: "5.4.0"
+
+sources:
+  "5.4.0":
+    filename: "jemalloc-5.4.0.tar.bz2"
+    url: "https://github.com/jemalloc/jemalloc/releases/download/5.4.0/jemalloc-5.4.0.tar.bz2"
+    sha256: "200776fac271093e7c2f21edd6d62657ecd2be578d9328633f2a86bfa6ef4f1d"
+    sha256_url: "https://github.com/jemalloc/jemalloc/releases/expanded_assets/5.4.0"
+    tag: "5.4.0"
+    commit: "7a34f18502e7b222724097cdcd499b437d189acc"

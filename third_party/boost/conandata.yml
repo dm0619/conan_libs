@@ -1,0 +1,12 @@
+default_version: "1.92.0"
+
+sources:
+  "1.92.0":
+    filename: "boost-1.92.0-cmake.tar.xz"
+    url: "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-cmake.tar.xz"
+    sha256: "9bed76128d4e46755dbe818487788c6fceb6f72b378f4daa49b7e1e600d9088d"
+    checksum_filename: "boost-1.92.0-cmake.tar.xz.txt"
+    checksum_url: "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-cmake.tar.xz.txt"
+    checksum_sha256: "45dfd2ca5bb8dc5ce169b4af06b9d06fc194de4cfe38ba6a66f053e89e1b4d57"
+    tag: "boost-1.92.0"
+    commit: "afdfa32505af73e3d208144b3f623f0096cb62b6"

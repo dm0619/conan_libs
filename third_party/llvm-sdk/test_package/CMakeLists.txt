@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.20)
+project(llvm_sdk_consumer LANGUAGES C CXX)
+
+if(DEFINED LLVM_SDK_VERSION)
+    find_package(LLVM ${LLVM_SDK_VERSION} EXACT CONFIG REQUIRED)
+else()
+    find_package(LLVM CONFIG REQUIRED)
+endif()
+find_package(Clang CONFIG REQUIRED)
+
+file(TO_CMAKE_PATH "${LLVM_LIBRARY_DIR}/clang/${LLVM_VERSION_MAJOR}" clang_resource_dir)
+if(NOT EXISTS "${clang_resource_dir}/include/stddef.h")
+    message(FATAL_ERROR "Clang resource headers are missing from ${clang_resource_dir}")
+endif()
+
+separate_arguments(llvm_definitions NATIVE_COMMAND "${LLVM_DEFINITIONS}")
+
+add_executable(llvm_sdk_jit main.cpp)
+target_compile_features(llvm_sdk_jit PRIVATE cxx_std_17)
+target_compile_options(llvm_sdk_jit PRIVATE ${llvm_definitions})
+target_compile_definitions(llvm_sdk_jit PRIVATE "CLANG_RESOURCE_DIR=\"${clang_resource_dir}\"")
+target_include_directories(llvm_sdk_jit SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS} ${CLANG_INCLUDE_DIRS})
+
+if(LLVM_SDK_SHARED OR CLANG_LINK_CLANG_DYLIB)
+    foreach(library IN ITEMS LLVM clang-cpp)
+        get_target_property(library_type ${library} TYPE)
+        if(NOT library_type STREQUAL "SHARED_LIBRARY")
+            message(FATAL_ERROR "Expected ${library} to be a shared library")
+        endif()
+    endforeach()
+    target_link_libraries(llvm_sdk_jit PRIVATE LLVM clang-cpp)
+else()
+    llvm_map_components_to_libnames(llvm_libraries Core OrcJIT native)
+    target_link_libraries(llvm_sdk_jit PRIVATE clangCodeGen clangTooling ${llvm_libraries})
+endif()
+
+enable_testing()
+add_test(NAME clang_ir_orc_jit COMMAND llvm_sdk_jit)
