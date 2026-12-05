@@ -4,7 +4,7 @@
 
 - [Boost 1.92.0](third_party/boost/README.md) 提供 Boost 头文件和本地编译库，包含 Filesystem、JSON 和 Program Options。源码归档通过 Git LFS 分发。
 - [Eigen 5.0.1](third_party/eigen/README.md) 提供线性代数头文件。
-- [jemalloc 5.4.0](third_party/jemalloc/README.md) 提供带 `je_` 前缀的内存分配 API 和静态、动态库配方。
+- [jemalloc 5.4.0](third_party/jemalloc/README.md) 提供带 `je_` 前缀的内存分配 API 和静态、动态库配方。在 Windows x64 上从源码构建时，Conan 会自动提供 [MSYS2 构建工具](third_party/msys2-build-tools/README.md)。
 - [LLVM 与 Clang SDK 23.1.6](third_party/llvm-sdk/README.md) 提供静态 C++ 开发库、LLVM IR 生成和本机 ORC JIT。使用时请参照专用的工具链、安装和 CMake 说明。
 - [Qt 6.12.0](third_party/qt/README.md) 使用 Qt 官方完整源码包构建 Windows x64/MSVC 动态 SDK。此归档通过 Git LFS 分发。
 

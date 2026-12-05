@@ -4,11 +4,11 @@ Conan 包引用为 `jemalloc/5.4.0`。默认构建静态库，可用 `-o:h "jema
 
 ## 构建环境
 
-- Windows 使用 MSVC x64 或 x86、对应的 Windows SDK，以及预装的 MSYS2 Bash 和 GNU Make。建议提前在 MSYS2 终端用 `pacman -S make` 准备构建工具。下列 Conan 和 CMake 命令在 Windows CMD 中执行。
+- Windows 使用 MSVC x64 或 x86 和对应的 Windows SDK。在 Windows x64 构建机上，配方通过 `tool_requires` 自动获取仓库内的 [MSYS2 构建工具](../msys2-build-tools/README.md)。使用默认 profile 即可运行下列 Windows CMD 命令。
 - Linux 使用本机 C/C++ 工具链、POSIX shell 和 GNU Make。macOS 使用 Apple Clang、Xcode Command Line Tools 和 GNU Make。两者使用仓库归档内自带的 `configure`。
-- 消费项目使用 Conan 2 和 CMake 3.20 或更新版本。使用 Visual Studio 2026 CMake 生成器时，CMake 需为 4.2 或更新版本。配方无 Conan 依赖或工具包依赖。[jemalloc 官方构建说明](https://github.com/jemalloc/jemalloc/blob/5.4.0/INSTALL.md)
+- 消费项目使用 Conan 2 和 CMake 3.20 或更新版本。使用 Visual Studio 2026 CMake 生成器时，CMake 需为 4.2 或更新版本。[jemalloc 官方构建说明](https://github.com/jemalloc/jemalloc/blob/5.4.0/INSTALL.md)
 
-Windows 上，在实际使用的 Conan **host profile** 中配置本机 MSYS2 Bash 路径，合并到已有的 `[conf]` 段。路径示例采用 MSYS2 默认安装目录。
+如需沿用本机的 MSYS2，在其中安装 GNU Make 和 diffutils，再在 Conan **host profile** 的 `[conf]` 段显式指定 Bash。配方会使用该安装。下面以默认安装位置为例。
 
 ```ini
 [conf]

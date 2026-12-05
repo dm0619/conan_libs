@@ -29,6 +29,10 @@ class JemallocConan(ConanFile):
         self.settings.rm_safe("compiler.cppstd")
         self.settings.rm_safe("compiler.libcxx")
 
+    def build_requirements(self):
+        if self.win_bash and not self.conf.get("tools.microsoft.bash:path"):
+            self.tool_requires("msys2-build-tools/2026.11.20")
+
     def _verify_archive(self):
         sources = self.conan_data["sources"]
         version = str(self.version)
